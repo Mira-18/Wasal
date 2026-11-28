@@ -13,6 +13,7 @@ const HAND_CONNECTIONS = [
 const CHAT_ENDPOINT = '/api/chat';
 const CHAT_TIMEOUT_MS = 20000;
 const STORAGE_KEY = 'wasal_conversations_v1';
+const MAX_SHARED_TURNS = 12; // up to 6 user messages + 6 replies
 const LOGO_SRC = 'logo.jpg';
 
 function buildLexiconEntries(lang) {
@@ -431,11 +432,19 @@ function saveConversations() {
   }
 }
 
+function getShareableMessages(conv) {
+  const all = Array.isArray(conv?.messages) ? conv.messages : [];
+  return all.slice(-MAX_SHARED_TURNS).map((m) => ({
+    sender: m.sender === 'user' ? 'user' : 'bot',
+    text: normalizeDisplayText(m.text || '')
+  }));
+}
+
 function encodeSharePayload(conv) {
   const jsonStr = JSON.stringify({
     title: conv.title,
     lang: appState.lang,
-    messages: conv.messages
+    messages: getShareableMessages(conv)
   });
   const bytes = new TextEncoder().encode(jsonStr);
   let binary = '';
@@ -561,6 +570,7 @@ function openShareChatModal(conv, shareUrl) {
   if (existing) existing.remove();
 
   const isAr = appState.lang === 'ar';
+  const msgCount = getShareableMessages(conv).length;
 
   const backdrop = document.createElement('div');
   backdrop.id = 'wasalShareModal';
@@ -592,8 +602,8 @@ function openShareChatModal(conv, shareUrl) {
   const desc = document.createElement('p');
   desc.className = 'text-xs text-slate-600 leading-relaxed';
   desc.textContent = isAr
-    ? `أي شخص يفتح هذا الرابط سيستورد نسخة من «${conv.title}» على جهازه.`
-    : `Anyone who opens this link will load a copy of “${conv.title}” in their browser.`;
+    ? `أي شخص يفتح هذا الرابط سيشاهد نسخة من «${conv.title}» (${msgCount} رسالة وردودها) مباشرة على موقعك.`
+    : `Anyone who opens this link will view a copy of “${conv.title}” (${msgCount} messages & replies) right on your site.`;
 
   const linkRow = document.createElement('div');
   linkRow.className =
@@ -639,7 +649,8 @@ function openShareChatModal(conv, shareUrl) {
 }
 
 async function shareConversation(convId) {
-  const conv = conversations.find((c) => c.id === convId);
+  const targetId = convId || activeConversationId;
+  const conv = conversations.find((c) => c.id === targetId);
   if (!conv) return;
 
   openMenuState = null;
@@ -906,6 +917,14 @@ function initConversations() {
   }
 
   loadConversation(activeConversationId);
+  if (imported) {
+    switchTab('chat');
+    showToast(
+      appState.lang === 'ar'
+        ? 'تم تحميل المحادثة المشتركة بنجاح'
+        : 'Shared conversation loaded'
+    );
+  }
 }
 
 function speakCurrentText() {
@@ -1641,6 +1660,10 @@ function applyAllLanguageTexts() {
   document.getElementById('clearBtnLabel').textContent = tr.clearBtn;
   document.getElementById('chatTitle').textContent = tr.chatTitle;
   document.getElementById('chatSubtitle').textContent = tr.chatSubtitle;
+  const shareLabelEl = document.getElementById('shareActiveChatLabel');
+  if (shareLabelEl) {
+    shareLabelEl.textContent = appState.lang === 'ar' ? 'مشاركة المحادثة' : 'Share Chat';
+  }
   document.getElementById('backToCameraLabel').textContent = tr.backToCamera;
   document.getElementById('chatInputField').placeholder = tr.chatPlaceholder;
   document.getElementById('chatSendLabel').textContent = tr.sendBtn;
@@ -1818,6 +1841,7 @@ function wireEvents() {
   document.getElementById('tabCameraText')?.addEventListener('click', () => switchTab('camera'));
   document.getElementById('tabExplanationChat')?.addEventListener('click', () => switchTab('chat'));
   document.getElementById('backToCameraBtn')?.addEventListener('click', () => switchTab('camera'));
+  document.getElementById('shareActiveChatBtn')?.addEventListener('click', () => shareConversation(activeConversationId));
 
   document.getElementById('btnLangKSA')?.addEventListener('click', () => setLanguage('ar'));
   document.getElementById('btnLangUSA')?.addEventListener('click', () => setLanguage('en'));

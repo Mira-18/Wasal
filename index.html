@@ -301,9 +301,19 @@
             </div>
           </div>
 
-          <button id="backToCameraBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
-            <span id="backToCameraLabel">العودة للكاميرا</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button
+              id="shareActiveChatBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer"
+            >
+              <span id="shareActiveChatLabel">مشاركة المحادثة</span>
+            </button>
+
+            <button id="backToCameraBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+              <span id="backToCameraLabel">العودة للكاميرا</span>
+            </button>
+          </div>
         </div>
 
         <!-- Split Layout: Left Sidebar (Previous Chats) + Main Conversation Area -->
@@ -339,7 +349,7 @@
                 placeholder="اكتب سؤالك هنا... (مثال: كيف أؤدي إشارة شكراً؟)"
                 class="flex-1 px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none text-sm font-medium text-slate-800"
               />
-              <button type="submit" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer shrink-0">
+              <button id="chatSendBtn" type="submit" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer shrink-0">
                 <span id="chatSendLabel">إرسال</span>
               </button>
             </form>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وصل | Wasal — ترجمة لغة الإشارة</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-indigo-600 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+
+        <!-- Brand / Logo ("وصل" / "Wasal") -->
+        <div class="flex items-center gap-3">
+          <img
+            id="wasalBrandLogo"
+            src="logo.jpg"
+            alt="Wasal Logo"
+            class="w-11 h-11 rounded-2xl object-cover shrink-0 border border-pink-300/80 shadow-md shadow-pink-200/70"
+          />
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="brandTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">وصل</span>
+              <span id="brandBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Wasal</span>
+            </div>
+            <p id="brandSubtitle" class="text-xs text-slate-500 hidden sm:block">مترجم لغة الإشارة التفاعلي بالذكاء الاصطناعي</p>
+          </div>
+        </div>
+
+        <!-- Mode Tabs -->
+        <nav aria-label="App Modes" class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 order-3 md:order-2 w-full md:w-auto justify-center">
+          <button
+            id="tabCameraText"
+            type="button"
+            class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-indigo-600 text-white shadow-sm cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 7l-7 5 7 5V7z"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+            <span id="tabCameraTextLabel">الكاميرا والنص</span>
+          </button>
+
+          <button
+            id="tabExplanationChat"
+            type="button"
+            class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white/70 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span id="tabExplanationChatLabel">دردشة شرح الإشارة</span>
+          </button>
+        </nav>
+
+        <!-- Language & Sign System Switcher ("KSA | USA") -->
+        <div class="flex items-center order-2 md:order-3">
+          <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-xl p-1 gap-1" role="group" aria-label="Language Switcher">
+            <button
+              id="btnLangKSA"
+              type="button"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-white text-indigo-700 shadow-xs cursor-pointer"
+            >
+              KSA
+            </button>
+
+            <span class="text-slate-300 text-xs px-0.5 select-none">|</span>
+
+            <button
+              id="btnLangUSA"
+              type="button"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-500 hover:text-slate-800 cursor-pointer"
+            >
+              USA
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- VIEW 1: Camera & Translated Text Workspace -->
+    <section id="cameraWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Camera & Hand Tracking Panel -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            <h1 id="cameraCardTitle" class="text-base sm:text-lg font-bold text-slate-900">بث الكاميرا المباشر وتتبع اليد</h1>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="toggleSkeletonBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span id="skeletonBtnLabel">نقاط اليد: مفعّلة</span>
+            </button>
+
+            <span
+              id="cameraStatusBadge"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200"
+            >
+              <span id="cameraStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+              <span id="cameraStatusText">مباشر</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <div class="relative w-full h-72 sm:h-88 md:h-96 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 camera-grid flex items-center justify-center select-none">
+            <video id="webcamVideo" playsinline muted class="w-full h-full object-cover hidden" style="transform: scaleX(-1);"></video>
+            <canvas id="handTrackingCanvas" class="absolute inset-0 w-full h-full block z-10"></canvas>
+
+            <div class="absolute top-3 right-3 left-3 flex items-center justify-between pointer-events-none gap-2 z-20">
+              <div class="bg-slate-950/75 backdrop-blur text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-xl border border-white/10 flex items-center gap-2">
+                <span id="systemModeBadge">لغة الإشارة السعودية • MediaPipe Hands</span>
+                <span class="text-slate-500">•</span>
+                <span id="fpsCounter" class="text-emerald-400 font-bold">30 FPS</span>
+              </div>
+
+              <div id="detectedGesturePill" class="bg-indigo-600/90 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">
+                <span id="gestureLabelPrefix">الإشارة الحالية:</span>
+                <span id="currentSignGesture">مرحباً</span>
+              </div>
+            </div>
+
+            <div id="cameraOffOverlay" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-xs flex flex-col items-center justify-center text-center p-6 z-20">
+              <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mb-3 border border-slate-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                  <path d="M21 21H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3m3-3h6l2 3h4a2 2 0 0 1 2 2v9.34m-7.72-2.06a4 4 0 1 1-5.56-5.56"/>
+                </svg>
+              </div>
+              <p id="cameraOffTitle" class="text-white font-bold text-base mb-1">الكاميرا متوقفة حالياً</p>
+              <p id="cameraOffDesc" class="text-slate-400 text-xs max-w-xs">اضغط على زر "تشغيل/إيقاف" لطلب إذن الكاميرا وبدء البث المباشر.</p>
+            </div>
+
+            <div id="cameraPausedBanner" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 bg-amber-500/95 text-slate-950 text-xs font-extrabold px-4 py-1.5 rounded-full shadow-lg z-20">
+              <span id="pausedBannerText">البث متوقف مؤقتاً — تم تثبيت الإطار الحالي</span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button
+              id="togglePowerBtn"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-extrabold bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white shadow-sm transition cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                <line x1="12" y1="2" x2="12" y2="12"/>
+              </svg>
+              <span id="powerBtnLabel">تشغيل/إيقاف</span>
+            </button>
+
+            <button
+              id="togglePauseBtn"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-extrabold bg-amber-100 hover:bg-amber-200 active:scale-[0.99] text-amber-900 border border-amber-300 transition cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+              <span id="pauseBtnLabel">إيقاف مؤقت</span>
+            </button>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <p id="simLabel" class="text-xs font-bold text-slate-500 mb-2.5">محاكاة التقاط عبارات إشارية جاهزة:</p>
+            <div id="phraseCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Translated Transcript Card -->
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <h2 id="transcriptHeading" class="text-base sm:text-lg font-bold text-slate-900">النص المترجَم</h2>
+            </div>
+            <span id="confidenceBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              دقة التعرف: 97%
+            </span>
+          </div>
+
+          <div class="p-5">
+            <div class="min-h-40 rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+              <p id="translatedTextOutput" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-relaxed">
+                مرحباً، كيف حالك يا صديقي؟
+              </p>
+
+              <div id="actionFeedbackBanner" class="mt-4 hidden items-center gap-2 text-xs font-bold px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span id="actionFeedbackText"></span>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <span id="tokensLabel" class="text-xs font-extrabold text-slate-600">الإشارات المكتشفة:</span>
+                <span id="tokensCountBadge" class="text-xs font-semibold text-slate-400">3 إشارات</span>
+              </div>
+
+              <div id="signTokensContainer" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button
+              id="speakBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white shadow-sm transition cursor-pointer"
+            >
+              <svg id="speakIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <span id="speakBtnLabel">اقرأ بصوت عالٍ</span>
+            </button>
+
+            <button
+              id="copyBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-extrabold bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 border border-slate-200 transition cursor-pointer"
+            >
+              <svg id="copyIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span id="copyBtnLabel">نسخ</span>
+            </button>
+
+            <button
+              id="clearBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-extrabold bg-white hover:bg-rose-50 active:scale-[0.99] text-rose-600 border border-rose-200 transition cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M10 11v6"/>
+                <path d="M14 11v6"/>
+              </svg>
+              <span id="clearBtnLabel">مسح</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Interactive Sign Explanation Chat -->
+    <section id="chatWorkspace" class="hidden">
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <!-- Chat Top Header -->
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-indigo-50/70 to-white">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <div>
+              <h2 id="chatTitle" class="text-base font-extrabold text-slate-900">مساعد شرح الإشارة الذكي</h2>
+              <p id="chatSubtitle" class="text-xs text-slate-500">اسأل عن معنى أي إشارة أو كيفية أدائها في النظام السعودي أو الأمريكي</p>
+            </div>
+          </div>
+
+          <button id="backToCameraBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            <span id="backToCameraLabel">العودة للكاميرا</span>
+          </button>
+        </div>
+
+        <!-- Split Layout: Left Sidebar (Previous Chats) + Main Conversation Area -->
+        <div dir="ltr" class="grid grid-cols-1 md:grid-cols-12 min-h-[480px]">
+          <!-- Left Sidebar: Previous Chats -->
+          <aside id="chatHistorySidebar" dir="rtl" class="md:col-span-4 lg:col-span-3 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/90 p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="previousChatsHeading" class="text-xs font-extrabold text-slate-700">المحادثات السابقة</h3>
+              <button id="newChatBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">
+                + محادثة جديدة
+              </button>
+            </div>
+
+            <div id="previousChatsList" class="flex-1 overflow-y-auto space-y-1.5 max-h-[380px] pr-0.5">
+              <!-- Saved chat items rendered here -->
+            </div>
+          </aside>
+
+          <!-- Main Chat Column -->
+          <div id="chatMainColumn" dir="rtl" class="md:col-span-8 lg:col-span-9 flex flex-col">
+            <!-- Quick Preset Questions -->
+            <div id="presetQuestionsBar" class="px-5 py-3 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center gap-2"></div>
+
+            <!-- Messages Stream -->
+            <div id="chatMessagesContainer" class="p-5 space-y-4 flex-1 max-h-[360px] overflow-y-auto bg-slate-50/40"></div>
+
+            <!-- Chat Input -->
+            <form id="chatInputForm" class="p-4 bg-white border-t border-slate-100 flex items-center gap-2.5">
+              <input
+                id="chatInputField"
+                type="text"
+                autocomplete="off"
+                placeholder="اكتب سؤالك هنا... (مثال: كيف أؤدي إشارة شكراً؟)"
+                class="flex-1 px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:outline-none text-sm font-medium text-slate-800"
+              />
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer shrink-0">
+                <span id="chatSendLabel">إرسال</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p id="footerLeft">وصل (Wasal) — واجهة تفاعلية لترجمة لغة الإشارة</p>
+      <p id="footerRight">تتبع اليد عبر الكاميرا (MediaPipe Style) + النطق الصوتي (Web Speech API)</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

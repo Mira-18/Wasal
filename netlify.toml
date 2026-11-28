@@ -1,0 +1,3 @@
+[build]
+  publish = "signbridge"
+  functions = "netlify/functions"
